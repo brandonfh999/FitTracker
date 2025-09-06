@@ -1,110 +1,390 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import React, { useState } from 'react';
+import {
+  Modal,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View
+} from 'react-native';
 
-import { Collapsible } from '@/components/Collapsible';
-import { ExternalLink } from '@/components/ExternalLink';
-import ParallaxScrollView from '@/components/ParallaxScrollView';
-import { ThemedText } from '@/components/ThemedText';
-import { ThemedView } from '@/components/ThemedView';
-import { IconSymbol } from '@/components/ui/IconSymbol';
+interface Ejercicio {
+  id: number;
+  nombre: string;
+  categoria: string;
+  descripcion: string;
+  series: string;
+  repeticiones: string;
+  musculo: string;
+}
 
-export default function TabTwoScreen() {
+export default function ExploreScreen() {
+  const [ejercicios] = useState<Ejercicio[]>([
+    {
+      id: 1,
+      nombre: 'Press de Banca',
+      categoria: 'Pecho',
+      descripcion: 'Ejercicio básico para desarrollar el pecho, hombros y tríceps.',
+      series: '3-4',
+      repeticiones: '8-12',
+      musculo: 'Pectoral mayor',
+    },
+    {
+      id: 2,
+      nombre: 'Sentadillas',
+      categoria: 'Piernas',
+      descripcion: 'Ejercicio fundamental para fortalecer glúteos y cuádriceps.',
+      series: '3-4',
+      repeticiones: '10-15',
+      musculo: 'Cuádriceps, Glúteos',
+    },
+    {
+      id: 3,
+      nombre: 'Peso Muerto',
+      categoria: 'Espalda',
+      descripcion: 'Ejercicio compuesto que trabaja múltiples grupos musculares.',
+      series: '3-4',
+      repeticiones: '6-10',
+      musculo: 'Espalda baja, Glúteos',
+    },
+    {
+      id: 4,
+      nombre: 'Press Militar',
+      categoria: 'Hombros',
+      descripcion: 'Ejercicio para desarrollar los hombros y core.',
+      series: '3-4',
+      repeticiones: '8-12',
+      musculo: 'Deltoides',
+    },
+    {
+      id: 5,
+      nombre: 'Dominadas',
+      categoria: 'Espalda',
+      descripcion: 'Ejercicio de tracción para fortalecer la espalda.',
+      series: '3-4',
+      repeticiones: '5-10',
+      musculo: 'Dorsal ancho',
+    },
+    {
+      id: 6,
+      nombre: 'Flexiones',
+      categoria: 'Pecho',
+      descripcion: 'Ejercicio básico con peso corporal.',
+      series: '3-4',
+      repeticiones: '10-20',
+      musculo: 'Pectoral, Tríceps',
+    },
+  ]);
+
+  const [categoriaSeleccionada, setCategoriaSeleccionada] = useState('Todos');
+  const [ejercicioSeleccionado, setEjercicioSeleccionado] = useState<Ejercicio | null>(null);
+  const [modalVisible, setModalVisible] = useState(false);
+
+  const categorias = ['Todos', 'Pecho', 'Piernas', 'Espalda', 'Hombros'];
+
+  const ejerciciosFiltrados = categoriaSeleccionada === 'Todos' 
+    ? ejercicios 
+    : ejercicios.filter(ejercicio => ejercicio.categoria === categoriaSeleccionada);
+
+  const abrirDetalle = (ejercicio: Ejercicio) => {
+    setEjercicioSeleccionado(ejercicio);
+    setModalVisible(true);
+  };
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#D0D0D0', dark: '#353636' }}
-      headerImage={
-        <IconSymbol
-          size={310}
-          color="#808080"
-          name="chevron.left.forwardslash.chevron.right"
-          style={styles.headerImage}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Explore</ThemedText>
-      </ThemedView>
-      <ThemedText>This app includes example code to help you get started.</ThemedText>
-      <Collapsible title="File-based routing">
-        <ThemedText>
-          This app has two screens:{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/explore.tsx</ThemedText>
-        </ThemedText>
-        <ThemedText>
-          The layout file in <ThemedText type="defaultSemiBold">app/(tabs)/_layout.tsx</ThemedText>{' '}
-          sets up the tab navigator.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/router/introduction">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Android, iOS, and web support">
-        <ThemedText>
-          You can open this project on Android, iOS, and the web. To open the web version, press{' '}
-          <ThemedText type="defaultSemiBold">w</ThemedText> in the terminal running this project.
-        </ThemedText>
-      </Collapsible>
-      <Collapsible title="Images">
-        <ThemedText>
-          For static images, you can use the <ThemedText type="defaultSemiBold">@2x</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">@3x</ThemedText> suffixes to provide files for
-          different screen densities
-        </ThemedText>
-        <Image source={require('@/assets/images/react-logo.png')} style={{ alignSelf: 'center' }} />
-        <ExternalLink href="https://reactnative.dev/docs/images">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Custom fonts">
-        <ThemedText>
-          Open <ThemedText type="defaultSemiBold">app/_layout.tsx</ThemedText> to see how to load{' '}
-          <ThemedText style={{ fontFamily: 'SpaceMono' }}>
-            custom fonts such as this one.
-          </ThemedText>
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/versions/latest/sdk/font">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Light and dark mode components">
-        <ThemedText>
-          This template has light and dark mode support. The{' '}
-          <ThemedText type="defaultSemiBold">useColorScheme()</ThemedText> hook lets you inspect
-          what the user&apos;s current color scheme is, and so you can adjust UI colors accordingly.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/develop/user-interface/color-themes/">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Animations">
-        <ThemedText>
-          This template includes an example of an animated component. The{' '}
-          <ThemedText type="defaultSemiBold">components/HelloWave.tsx</ThemedText> component uses
-          the powerful <ThemedText type="defaultSemiBold">react-native-reanimated</ThemedText>{' '}
-          library to create a waving hand animation.
-        </ThemedText>
-        {Platform.select({
-          ios: (
-            <ThemedText>
-              The <ThemedText type="defaultSemiBold">components/ParallaxScrollView.tsx</ThemedText>{' '}
-              component provides a parallax effect for the header image.
-            </ThemedText>
-          ),
-        })}
-      </Collapsible>
-    </ParallaxScrollView>
+    <View style={styles.container}>
+      {/* Filtros por categoría */}
+      <ScrollView horizontal style={styles.filtrosContainer} showsHorizontalScrollIndicator={false}>
+        {categorias.map((categoria) => (
+          <TouchableOpacity
+            key={categoria}
+            style={[
+              styles.filtroButton,
+              categoriaSeleccionada === categoria && styles.filtroActivo
+            ]}
+            onPress={() => setCategoriaSeleccionada(categoria)}
+          >
+            <Text style={[
+              styles.filtroTexto,
+              categoriaSeleccionada === categoria && styles.filtroTextoActivo
+            ]}>
+              {categoria}
+            </Text>
+          </TouchableOpacity>
+        ))}
+      </ScrollView>
+
+      {/* Lista de ejercicios */}
+      <ScrollView style={styles.scrollView}>
+        <Text style={styles.sectionTitle}>
+          {categoriaSeleccionada === 'Todos' ? 'Todos los ejercicios' : `Ejercicios de ${categoriaSeleccionada}`}
+        </Text>
+        
+        {ejerciciosFiltrados.map((ejercicio) => (
+          <TouchableOpacity
+            key={ejercicio.id}
+            style={styles.ejercicioCard}
+            onPress={() => abrirDetalle(ejercicio)}
+          >
+            <View style={styles.ejercicioHeader}>
+              <View style={styles.ejercicioInfo}>
+                <Text style={styles.ejercicioNombre}>{ejercicio.nombre}</Text>
+                <Text style={styles.ejercicioCategoria}>{ejercicio.categoria}</Text>
+              </View>
+              <View style={styles.ejercicioStats}>
+                <Text style={styles.statText}>{ejercicio.series} series</Text>
+                <Text style={styles.statText}>{ejercicio.repeticiones} reps</Text>
+              </View>
+            </View>
+            <Text style={styles.ejercicioDescripcion} numberOfLines={2}>
+              {ejercicio.descripcion}
+            </Text>
+            <Text style={styles.musculoText}>Músculo: {ejercicio.musculo}</Text>
+          </TouchableOpacity>
+        ))}
+      </ScrollView>
+
+      {/* Modal de detalle */}
+      <Modal
+        animationType="slide"
+        transparent={true}
+        visible={modalVisible}
+        onRequestClose={() => setModalVisible(false)}
+      >
+        <View style={styles.modalContainer}>
+          <View style={styles.modalContent}>
+            {ejercicioSeleccionado && (
+              <>
+                <TouchableOpacity
+                  style={styles.closeButton}
+                  onPress={() => setModalVisible(false)}
+                >
+                  <Text style={styles.closeButtonText}>✕</Text>
+                </TouchableOpacity>
+
+                <Text style={styles.modalTitle}>{ejercicioSeleccionado.nombre}</Text>
+                
+                <View style={styles.categoriaTag}>
+                  <Text style={styles.categoriaTagText}>{ejercicioSeleccionado.categoria}</Text>
+                </View>
+
+                <View style={styles.detailSection}>
+                  <Text style={styles.detailTitle}>Descripción:</Text>
+                  <Text style={styles.detailText}>{ejercicioSeleccionado.descripcion}</Text>
+                </View>
+
+                <View style={styles.detailSection}>
+                  <Text style={styles.detailTitle}>Músculo trabajado:</Text>
+                  <Text style={styles.detailText}>{ejercicioSeleccionado.musculo}</Text>
+                </View>
+
+                <View style={styles.statsContainer}>
+                  <View style={styles.statBox}>
+                    <Text style={styles.statNumber}>{ejercicioSeleccionado.series}</Text>
+                    <Text style={styles.statLabel}>Series</Text>
+                  </View>
+                  <View style={styles.statBox}>
+                    <Text style={styles.statNumber}>{ejercicioSeleccionado.repeticiones}</Text>
+                    <Text style={styles.statLabel}>Repeticiones</Text>
+                  </View>
+                </View>
+
+                <TouchableOpacity style={styles.addButton}>
+                  <Text style={styles.addButtonText}>Agregar a mi rutina</Text>
+                </TouchableOpacity>
+              </>
+            )}
+          </View>
+        </View>
+      </Modal>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  headerImage: {
-    color: '#808080',
-    bottom: -90,
-    left: -35,
-    position: 'absolute',
+  container: {
+    flex: 1,
+    backgroundColor: '#f5f5f5',
   },
-  titleContainer: {
+  filtrosContainer: {
+    backgroundColor: '#fff',
+    paddingVertical: 15,
+    paddingHorizontal: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: '#e0e0e0',
+  },
+  filtroButton: {
+    backgroundColor: '#f0f0f0',
+    paddingHorizontal: 20,
+    paddingVertical: 10,
+    borderRadius: 20,
+    marginHorizontal: 5,
+  },
+  filtroActivo: {
+    backgroundColor: '#4A90E2',
+  },
+  filtroTexto: {
+    fontSize: 14,
+    color: '#666',
+    fontWeight: '500',
+  },
+  filtroTextoActivo: {
+    color: '#fff',
+  },
+  scrollView: {
+    flex: 1,
+    padding: 20,
+  },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#333',
+    marginBottom: 15,
+  },
+  ejercicioCard: {
+    backgroundColor: '#fff',
+    borderRadius: 10,
+    padding: 15,
+    marginBottom: 15,
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.1,
+    shadowRadius: 2,
+  },
+  ejercicioHeader: {
     flexDirection: 'row',
-    gap: 8,
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    marginBottom: 10,
+  },
+  ejercicioInfo: {
+    flex: 1,
+  },
+  ejercicioNombre: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#333',
+    marginBottom: 2,
+  },
+  ejercicioCategoria: {
+    fontSize: 12,
+    color: '#4A90E2',
+    fontWeight: '500',
+  },
+  ejercicioStats: {
+    alignItems: 'flex-end',
+  },
+  statText: {
+    fontSize: 12,
+    color: '#666',
+  },
+  ejercicioDescripcion: {
+    fontSize: 14,
+    color: '#666',
+    lineHeight: 20,
+    marginBottom: 8,
+  },
+  musculoText: {
+    fontSize: 12,
+    color: '#888',
+    fontStyle: 'italic',
+  },
+  modalContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'rgba(0,0,0,0.5)',
+  },
+  modalContent: {
+    backgroundColor: '#fff',
+    borderRadius: 20,
+    padding: 20,
+    margin: 20,
+    width: '90%',
+    maxHeight: '80%',
+    elevation: 5,
+  },
+  closeButton: {
+    alignSelf: 'flex-end',
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    backgroundColor: '#f0f0f0',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  closeButtonText: {
+    fontSize: 16,
+    color: '#666',
+    fontWeight: 'bold',
+  },
+  modalTitle: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#333',
+    textAlign: 'center',
+    marginVertical: 10,
+  },
+  categoriaTag: {
+    alignSelf: 'center',
+    backgroundColor: '#4A90E2',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 15,
+    marginBottom: 20,
+  },
+  categoriaTagText: {
+    color: '#fff',
+    fontSize: 12,
+    fontWeight: 'bold',
+  },
+  detailSection: {
+    marginBottom: 15,
+  },
+  detailTitle: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#333',
+    marginBottom: 5,
+  },
+  detailText: {
+    fontSize: 14,
+    color: '#666',
+    lineHeight: 20,
+  },
+  statsContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    marginVertical: 20,
+  },
+  statBox: {
+    alignItems: 'center',
+    backgroundColor: '#f8f8f8',
+    padding: 15,
+    borderRadius: 10,
+    minWidth: 80,
+  },
+  statNumber: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#4A90E2',
+  },
+  statLabel: {
+    fontSize: 12,
+    color: '#666',
+    marginTop: 5,
+  },
+  addButton: {
+    backgroundColor: '#4A90E2',
+    padding: 15,
+    borderRadius: 10,
+    alignItems: 'center',
+    marginTop: 10,
+  },
+  addButtonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: 'bold',
   },
 });
